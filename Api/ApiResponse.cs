@@ -2,28 +2,31 @@
 {
     public class ApiResponse<T>
     {
-        public string Result { get; set; }
+        public bool IsSuccess { get; set; }
         public T Data { get; set; }
         public string ErrorMessage { get; set; }
+
+        public string ErrorCode { get; set; }
 
         public static ApiResponse<T> Success(T data)
         {
             return new ApiResponse<T>
             {
-                Result = "ok",
+                IsSuccess = true,
                 Data = data,
                 ErrorMessage = null
             };
         }
 
-        // حالت شکست
-        public static ApiResponse<T> Fail(string errorMessage)
+        public static ApiResponse<T> Fail(string errorMessage, string errorCode)
         {
             return new ApiResponse<T>
             {
-                Result = "error",
+                IsSuccess = false,
                 Data = default,
-                ErrorMessage = errorMessage
+                ErrorMessage = errorMessage,
+                ErrorCode = errorCode
+
             };
         }
     }
