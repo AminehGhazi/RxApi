@@ -15,16 +15,16 @@ namespace Application.Interfaces.Nrx
 
         Task<NrxResponse<CitizenSessionInfo>> StartCitizenSessionAsync(CitizenSessionRequest request,string stk, CancellationToken cancellationToken = default);
 
-        public Task<NrxResponse<NrxSearchResponse>> SearchItems(NrxSearchRequest request, string stk, CancellationToken cancellationToken);
+        public Task<NrxResponse<NrxSearchResponse>> SearchItems(NrxSearchRequest request, string stk, CancellationToken cancellationToken = default);
 
-        public Task<NrxResponse<PreCheckResponse>> GetCheckCode(PreCheckRequest request, string stk, CancellationToken cancellationToken);
+        public Task<NrxResponse<PreCheckResponse>> GetCheckCode(PreCheckRequest request, string stk, CancellationToken cancellationToken = default);
 
-        public Task<NrxResponse<PreCheckResponse>> SendPrescription(PreCheckRequest request, string stk, CancellationToken cancellationToken);
+        public Task<NrxResponse<NrxPrescriptionResponse>> SendPrescription(NrxPrescriptionRequest request, string stk, CancellationToken cancellationToken = default);
 
-        public Task<NrxResponse<NrxReferralPrescResponse>> SendRefPrescription(NrxReferralPresRequest request, string stk, CancellationToken cancellationToken);
-        public Task<NrxResponse<object>> DeletePrescription(NrxReferralPresRequest request, string stk, CancellationToken cancellationToken);
+        public Task<NrxResponse<NrxReferralPrescResponse>> SendRefPrescription(NrxReferralPresRequest request, string stk, CancellationToken cancellationToken = default);
+        public Task<NrxResponse<object>> DeletePrescription(NrxDeletePrescRequest request, string stk, CancellationToken cancellationToken = default);
 
-        public Task<NrxResponse<NrxEditPrescResponse>> EditPrescription(NrxEditPrescRequest request, string stk, CancellationToken cancellationToken);
+        public Task<NrxResponse<NrxEditPrescResponse>> EditPrescription(NrxEditPrescRequest request, string stk, CancellationToken cancellationToken = default);
 
     }
 }
